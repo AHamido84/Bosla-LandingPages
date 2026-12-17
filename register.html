@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سجّل احتياجك | بوصلة الإنسان</title>
+<meta name="description" content="أخبرنا عن احتياجك في خطوتين بسيطتين، وسيتواصل معك فريق بوصلة الإنسان لمساعدتك في اختيار الحل المناسب.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#16272B">
+<link rel="icon" href="a/favicon.png"><link rel="apple-touch-icon" href="a/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="a/lp.css">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+body{background:var(--cream)}
+.reg{display:grid;grid-template-columns:.85fr 1.15fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:var(--ink2);color:#EDEBE3;padding:40px clamp(24px,4vw,60px);display:flex;flex-direction:column;overflow:hidden}
+.side .logo img{height:44px;width:auto}
+.side .mid{margin:auto 0;position:relative;z-index:1}
+.side h1{font-size:clamp(32px,3.4vw,48px);line-height:1.35;margin-bottom:16px}
+.side p{color:#C9D3D1;font-size:17.5px;max-width:42ch}
+.side .big{position:absolute;left:-22%;bottom:-18%;width:min(560px,80%);aspect-ratio:1;pointer-events:none;opacity:.9}
+.side .big .ndl{transform-origin:200px 200px;transition:transform 1.4s var(--spring)}
+.side .big .rot{transform-origin:200px 200px;animation:spin 120s linear infinite}
+.side ul{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:12px;font-size:15.5px;color:#D7DEDC}
+.side li{display:flex;gap:12px;align-items:center}
+.side li i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(212,162,118,.15);color:var(--copper2);font-style:normal;font-size:14px;flex:none}
+.side .foot{font-size:13px;color:#7F9493;position:relative;z-index:1}
+.side .foot a{color:var(--copper2)}
+.main{padding:clamp(28px,5vw,70px) clamp(18px,5vw,80px);display:flex;flex-direction:column;justify-content:center}
+.fcard{background:var(--paper);border:1px solid var(--line);border-radius:30px;padding:clamp(22px,3.5vw,44px);box-shadow:0 50px 90px -60px rgba(15,29,32,.45);max-width:760px;width:100%;margin-inline:auto;position:relative}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:30px}
+.steps div{position:relative;padding-top:16px;font-size:14px;color:var(--muted);transition:color .4s}
+.steps div b{display:block;font:700 15px var(--sans);color:var(--ink);opacity:.5;transition:opacity .4s}
+.steps div::before{content:"";position:absolute;top:0;right:0;left:0;height:5px;border-radius:5px;background:var(--cream2)}
+.steps div::after{content:"";position:absolute;top:0;right:0;left:0;height:5px;border-radius:5px;background:linear-gradient(270deg,var(--copper),var(--copper2));transform:scaleX(0);transform-origin:right;transition:transform .9s var(--ease)}
+.steps div.on::after{transform:scaleX(1)}
+.steps div.on b{opacity:1}
+.steps div.on{color:var(--copper)}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.stage-pane{animation:paneIn .6s var(--ease)}
+.stage-pane[hidden]{display:none}
+.lbl{display:block;font:600 16px var(--sans);margin:0 0 10px}
+.lbl em{color:#B4432B;font-style:normal}
+.lbl small{font-weight:400;color:var(--muted);font-size:13.5px}
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:24px}
+.roles label{cursor:pointer;position:relative}
+.roles input{position:absolute;opacity:0;pointer-events:none}
+.roles span{display:flex;align-items:center;gap:12px;padding:14px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--cream);font-weight:600;font-size:15px;line-height:1.45;min-height:66px;transition:border-color .3s,background .3s,transform .4s var(--ease),box-shadow .4s}
+.roles span i{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--paper);color:var(--copper);transition:background .3s,color .3s,transform .5s var(--spring)}
+.roles span i svg{width:20px;height:20px}
+.roles label:hover span{transform:translateY(-2px);border-color:rgba(181,122,74,.45)}
+.roles input:checked+span{border-color:var(--ink);background:var(--ink);color:#fff;box-shadow:0 16px 30px -18px rgba(15,29,32,.7)}
+.roles input:checked+span i{background:var(--copper);color:#fff;transform:rotate(-8deg) scale(1.05)}
+.roles input:focus-visible+span{outline:3px solid var(--copper2);outline-offset:2px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fl{position:relative;margin-bottom:16px}
+.fl input,.fl textarea,.fl select{width:100%;font:400 16px var(--sans);color:var(--ink);background:var(--cream);border:1.5px solid var(--line);border-radius:14px;padding:24px 16px 10px;transition:border .3s,box-shadow .3s,background .3s;resize:vertical;appearance:none;-webkit-appearance:none}
+.fl select{padding:24px 16px 10px 40px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235D6F72' stroke-width='2.4'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 16px center}
+.fl textarea{min-height:110px}
+.fl label{position:absolute;right:16px;top:17px;color:var(--muted);font-size:16px;pointer-events:none;transition:.3s var(--ease)}
+.fl input:focus,.fl textarea:focus,.fl select:focus{outline:0;border-color:var(--copper);background:var(--paper);box-shadow:0 0 0 4px rgba(181,122,74,.12)}
+.fl input:focus+label,.fl input:not(:placeholder-shown)+label,.fl textarea:focus+label,.fl textarea:not(:placeholder-shown)+label,.fl select+label{top:7px;font-size:12.5px;color:var(--copper)}
+.fl label em{color:#B4432B;font-style:normal}
+.phone{display:grid;grid-template-columns:1fr 132px;gap:8px}
+.phone .fl{margin-bottom:0}
+.phone input{direction:ltr;text-align:right}
+.phone select{direction:ltr;text-align:left;font-weight:600}
+.err{display:none;color:#B4432B;font-size:13.5px;margin:6px 4px 0;line-height:1.5}
+.bad .err,.err.show{display:block;animation:shake .45s}
+.bad input,.bad select,.bad textarea{border-color:#C0563B!important}
+.roles.bad span{border-color:rgba(192,86,59,.55)}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.chips label{cursor:pointer;animation:sw .5s var(--ease) backwards}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--cream);font-size:15px;transition:.3s;min-height:44px;line-height:22px}
+.chips label:hover span{border-color:rgba(181,122,74,.5)}
+.chips input:checked+span{background:var(--copper);color:#fff;border-color:var(--copper);box-shadow:0 10px 20px -12px rgba(181,122,74,.9)}
+.chips input:focus-visible+span{outline:3px solid var(--copper2);outline-offset:2px}
+.chips .free{display:inline-block;font-size:11.5px;font-weight:700;background:#E3F0EC;color:var(--teal);border-radius:999px;padding:1px 8px;margin-inline-start:6px}
+.chips input:checked+span .free{background:rgba(255,255,255,.25);color:#fff}
+.grp{margin-bottom:18px}
+.cond{animation:sw .5s var(--ease)}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--ink);margin:6px 0 4px;cursor:pointer;line-height:1.6;padding:14px 16px;border-radius:14px;background:var(--cream);border:1.5px solid transparent;transition:border-color .3s}
+.check input{width:20px;height:20px;accent-color:var(--copper);margin-top:3px;flex:none}
+.check a{color:var(--copper);text-decoration:underline}
+.check.minor{background:#FBF3EA;border-color:rgba(181,122,74,.25)}
+.bad .check,.check.bad{border-color:rgba(192,86,59,.55)}
+.nav2{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-top:22px;flex-wrap:wrap}
+.nav2 .btn{min-width:150px}
+.nav2 .btn[disabled]{opacity:.7;pointer-events:none}
+.nav2 .btn .spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .8s linear infinite;display:none}
+.nav2 .btn.loading .spin{display:block}
+.nav2 .btn.loading .ar{display:none}
+.ferr{color:#B4432B;font-size:15px;margin:14px 0 0;display:none;background:#FBEDE8;border-radius:12px;padding:12px 16px}
+.ferr.show{display:block}
+.ferr a{text-decoration:underline}
+.hp{position:absolute;inset:0 auto auto 0;width:1px;height:1px;overflow:hidden;opacity:0;clip-path:inset(50%);pointer-events:none}
+.secure{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;color:var(--muted);margin-top:18px}
+.mtop{display:none}
+@media(max-width:980px){
+  .reg{grid-template-columns:1fr}
+  .side{position:relative;height:auto;padding:22px 20px 34px}
+  .side .mid{margin:26px 0 0}
+  .side ul,.side .foot{display:none}
+  .side h1{font-size:30px}
+  .side p{font-size:16px;margin:0}
+  .side .big{width:300px;left:-90px;bottom:-130px;opacity:.5}
+  .main{padding:0 12px 40px;margin-top:-18px;position:relative;z-index:2}
+}
+@media(max-width:600px){.f2{grid-template-columns:1fr;gap:0}.roles{grid-template-columns:1fr 1fr}.roles span{flex-direction:column;align-items:flex-start;gap:8px;font-size:14px;min-height:96px;padding:12px}.phone{grid-template-columns:1fr 112px}.nav2 .btn{flex:1;min-width:0}}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div class="reg">
+  <aside class="side">
+    <a data-site="/" class="logo" aria-label="بوصلة الإنسان"><img src="a/logo_light.png" alt="بوصلة الإنسان" width="520" height="143"></a>
+    <div class="mid">
+      <span class="kicker">خطوتك الأولى نحو فهم أعمق</span>
+      <h1 id="sideTitle">أخبرنا عن احتياجك</h1>
+      <p>أخبرنا عن احتياجاتك في خطوتين بسيطتين، وسيتواصل معك فريقنا لمساعدتك في اختيار الحل المناسب.</p>
+      <ul>
+        <li><i>✓</i>أقل من دقيقتين لإكمال الطلب</li>
+        <li><i>✓</i>يتواصل معك مستشار مختص</li>
+        <li><i>✓</i>بياناتك محمية وفق سياسة الخصوصية</li>
+      </ul>
+    </div>
+    <svg class="big" viewBox="0 0 400 400" aria-hidden="true">
+      <g class="rot"><circle cx="200" cy="200" r="196" fill="none" stroke="rgba(212,162,118,.22)"/><circle cx="200" cy="200" r="160" fill="none" stroke="rgba(212,162,118,.14)" stroke-dasharray="2 8"/>
+      <g id="ticks"></g></g>
+      <g class="ndl" id="ndl"><path d="M200 60 L222 196 L200 182 L178 196Z" fill="#D4A276"/><path d="M200 340 L178 204 L200 218 L222 204Z" fill="#2E7D74"/></g>
+      <circle cx="200" cy="200" r="10" fill="#EDEBE3"/>
+    </svg>
+    <div class="foot">تحتاج مساعدة؟ <a data-link="whatsapp" target="_blank" rel="noopener">تواصل عبر واتساب</a></div>
+  </aside>
+
+  <main class="main">
+    <form class="fcard" id="form" novalidate>
+      <div class="steps" aria-hidden="true">
+        <div class="on" id="st1"><b>الخطوة 1 من 2</b>التعرف على العميل</div>
+        <div id="st2"><b>الخطوة 2 من 2</b>تحديد الاحتياج</div>
+      </div>
+      <div class="hp" aria-hidden="true"><label>الموقع<input id="hp" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <!-- STEP 1 -->
+      <fieldset class="stage-pane" id="p1">
+        <legend class="lbl">أسجّل بصفتي <em>*</em></legend>
+        <div class="roles grp" id="roles">
+          <label><input type="radio" name="role" value="company"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1"/></svg></i>ممثل شركة أو جهة حكومية</span></label>
+          <label><input type="radio" name="role" value="school"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M10 21v-5h4v5"/></svg></i>ممثل مدرسة أو مؤسسة تعليمية</span></label>
+          <label><input type="radio" name="role" value="parent"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="6" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M2 21c.6-4 3-6.5 6-6.5s5.4 2.5 6 6.5"/><path d="M14 16.5c.8-1.5 1.8-2.3 3-2.3 2.2 0 3.6 2 4 5"/></svg></i>ولي أمر</span></label>
+          <label><input type="radio" name="role" value="student"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/></svg></i>طالب</span></label>
+          <label><input type="radio" name="role" value="individual"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></i>فرد مهتم بتطوير الذات</span></label>
+          <p class="err" style="grid-column:1/-1">يرجى تعبئة هذا الحقل للمتابعة.</p>
+        </div>
+        <div class="fl grp" id="g-name"><input id="name" name="name" placeholder=" " autocomplete="name" maxlength="120"><label for="name">الاسم الكامل <em>*</em></label><p class="err">يرجى تعبئة هذا الحقل للمتابعة.</p></div>
+        <div class="grp" id="g-phone">
+          <div class="phone">
+            <div class="fl"><input id="phone" name="phone" type="tel" inputmode="tel" placeholder=" " autocomplete="tel-national" maxlength="20"><label for="phone">رقم الجوال <em>*</em></label></div>
+            <div class="fl"><select id="cc" name="cc" aria-label="مفتاح الدولة" autocomplete="tel-country-code">
+              <option value="+966" selected>🇸🇦 +966</option><option value="+971">🇦🇪 +971</option><option value="+965">🇰🇼 +965</option><option value="+974">🇶🇦 +974</option><option value="+973">🇧🇭 +973</option><option value="+968">🇴🇲 +968</option><option value="+20">🇪🇬 +20</option><option value="+962">🇯🇴 +962</option><option value="+961">🇱🇧 +961</option><option value="+212">🇲🇦 +212</option><option value="+213">🇩🇿 +213</option><option value="+216">🇹🇳 +216</option><option value="+964">🇮🇶 +964</option><option value="+249">🇸🇩 +249</option><option value="+967">🇾🇪 +967</option><option value="+90">🇹🇷 +90</option><option value="+44">🇬🇧 +44</option><option value="+1">🇺🇸 +1</option>
+            </select><label for="cc">الدولة</label></div>
+          </div>
+          <p class="err">يرجى إدخال رقم جوال صحيح مكون من أرقام صالحة.</p>
+        </div>
+        <div class="nav2"><span></span><button type="button" class="btn btn-p mag" id="next">التالي <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button></div>
+      </fieldset>
+
+      <!-- STEP 2 -->
+      <fieldset class="stage-pane" id="p2" hidden>
+        <div class="f2">
+          <div class="fl grp cond" id="g-org" data-for="company school"><input id="org" name="org" placeholder=" " autocomplete="organization" maxlength="160"><label for="org">اسم الجهة <em>*</em></label><p class="err">يرجى تعبئة هذا الحقل للمتابعة.</p></div>
+          <div class="fl grp cond" id="g-title" data-for="company school individual"><input id="title" name="title" placeholder=" " autocomplete="organization-title" maxlength="120"><label for="title">المسمى الوظيفي</label></div>
+          <div class="fl grp cond" id="g-stage" data-for="student parent"><select id="edu" name="edu"><option value="">اختر المرحلة</option><option>المرحلة الثانوية</option><option>المرحلة الجامعية</option><option>خريج</option></select><label for="edu">المرحلة الدراسية</label></div>
+        </div>
+        <div class="grp" id="g-service">
+          <span class="lbl">الخدمة المطلوبة <em>*</em></span>
+          <div class="chips" id="services"></div>
+          <p class="err">يرجى تعبئة هذا الحقل للمتابعة.</p>
+        </div>
+        <div class="f2">
+          <div class="fl grp" id="g-email"><input id="email" name="email" type="email" inputmode="email" placeholder=" " autocomplete="email" maxlength="160" style="direction:ltr;text-align:right"><label for="email">البريد الإلكتروني</label><p class="err">يرجى التحقق من صيغة البريد الإلكتروني المدخل.</p></div>
+          <div class="fl grp"><input id="city" name="city" placeholder=" " autocomplete="address-level2" maxlength="80"><label for="city">المدينة <small>(اختياري)</small></label></div>
+        </div>
+        <div class="fl grp"><textarea id="details" name="details" placeholder=" " maxlength="3000"></textarea><label for="details">تفاصيل إضافية <small>(اختياري)</small></label></div>
+        <div class="grp cond" id="g-minor" data-for="student">
+          <label class="check"><input type="checkbox" id="isMinor"><span>عمري أقل من 18 سنة</span></label>
+          <div id="g-guardian" class="hide" style="margin-top:8px"><label class="check minor"><input type="checkbox" id="guardian"><span>أؤكد موافقة ولي أمري على تسجيل بياناتي والتواصل معنا بشأن الخدمة المطلوبة. <em style="color:#B4432B;font-style:normal">*</em></span></label><p class="err">يرجى تأكيد موافقة ولي الأمر لإتمام إرسال الطلب.</p></div>
+        </div>
+        <div class="grp" id="g-consent"><label class="check"><input type="checkbox" id="consent"><span>أوافق على <a data-site="/privacy" target="_blank" rel="noopener">سياسة الخصوصية</a> والتواصل معي بشأن الخدمات المطلوبة. <em style="color:#B4432B;font-style:normal">*</em></span></label><p class="err">يرجى الموافقة على سياسة الخصوصية لإتمام إرسال الطلب.</p></div>
+        <p class="ferr" id="ferr" role="alert"></p>
+        <div class="nav2"><button type="button" class="btn btn-g" id="prev">السابق</button><button type="submit" class="btn btn-p mag" id="send">إرسال الطلب <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span class="spin"></span></button></div>
+      </fieldset>
+      <p class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>بياناتك تُستخدم فقط للتواصل معك بشأن طلبك.</p>
+    </form>
+  </main>
+</div>
+
+<script src="a/lp.js" defer></script>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const CFG=window.BH_CFG||{};
+/* «اللقاء التعريفي المجاني» يحتاج اعتمادًا تشغيليًا: غيّر FREE_INTRO إلى false لإخفائه */
+const FREE_INTRO=CFG.freeIntro!==false;
+const ENDPOINT=CFG.leadEndpoint||'/api/lead';
+const SERVICES={
+ company:['تطوير القيادات','تحديد الاحتياجات التدريبية','بناء فرق العمل','الكوتشينج القيادي','تقييمات بيركمان','أخرى (أحتاج إلى استشارة تشخيصية)'],
+ school:['برامج التوجيه المهني للمدرسة','ورش الإرشاد الأكاديمي للطلاب','تقييمات بيركمان للمدارس','شراكة تعليمية'],
+ ind:[...(FREE_INTRO?['اللقاء التعريفي المجاني (30 دقيقة)']:[]),'اختيار التخصص الجامعي واكتشاف الميول','جلسة قراءة مقياس بيركمان الفردية','استشارة مهنية']};
+const TITLES={company:'لنبدأ بفهم احتياج منظمتك',school:'لنصمّم برنامجًا يناسب طلابك',parent:'لنساعد ابنك على اكتشاف نفسه',student:'لنكتشف ميولك معًا',individual:'لنبدأ رحلة فهم أعمق لذاتك'};
+const form=$('#form'),t0=Date.now(),track=window.bhTrack||(()=>{});
+const role=()=>(form.role.value||'');
+const svcKey=r=>r==='company'||r==='school'?r:'ind';
+
+/* side compass ticks + needle */
+{let h='';for(let i=0;i<72;i++){const a=i*5*Math.PI/180,L=i%6===0?14:6;h+=`<line x1="${200+196*Math.sin(a)}" y1="${200-196*Math.cos(a)}" x2="${200+(196-L)*Math.sin(a)}" y2="${200-(196-L)*Math.cos(a)}" stroke="#D4A276" stroke-opacity="${i%6===0?.5:.2}"/>`}$('#ticks').innerHTML=h}
+const ndl=$('#ndl');const point=deg=>ndl.style.transform=`rotate(${deg}deg)`;
+const ANG={company:-35,school:-12,parent:12,student:34,individual:58};
+
+/* conditional fields */
+const applyRole=(r,fromUser)=>{
+  $$('.cond[data-for]').forEach(el=>el.classList.toggle('hide',!el.dataset.for.split(' ').includes(r)));
+  const k=svcKey(r),list=SERVICES[k],prev=(form.service&&form.service.value)||'';
+  $('#services').innerHTML=list.map((s,i)=>`<label style="animation-delay:${i*.04}s"><input type="radio" name="service" value="${s}" ${s===prev?'checked':''}><span>${s}${/المجاني/.test(s)?'<b class="free">مجاني</b>':''}</span></label>`).join('');
+  $('#sideTitle').textContent=TITLES[r]||'أخبرنا عن احتياجك';
+  if(r!=='student'){$('#isMinor').checked=false;$('#g-guardian').classList.add('hide')}
+  point(ANG[r]||0);
+  if(fromUser)track('form_role_select',{role:r});
+};
+$$('input[name=role]').forEach(i=>i.addEventListener('change',()=>{applyRole(i.value,true);clear($('#roles'))}));
+$('#isMinor').addEventListener('change',e=>$('#g-guardian').classList.toggle('hide',!e.target.checked));
+
+/* preselect from URL */
+const qs=new URLSearchParams(location.search);let pre=qs.get('role');if(!pre&&qs.get('path')==='b2b')pre='company';
+if(pre&&TITLES[pre]){form.querySelector(`input[name=role][value=${pre}]`).checked=true;applyRole(pre)}
+
+/* validation */
+const toLatin=v=>String(v).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776);
+const normPhone=()=>{let n=toLatin($('#phone').value).replace(/[\s\-().]/g,'');const cc=$('#cc').value;
+  if(/^\+/.test(n)||/^00/.test(n)){n=n.replace(/^00/,'+');return /^\+\d{8,15}$/.test(n)?n:''}
+  if(!/^\d+$/.test(n))return '';n=n.replace(/^0+/,'');
+  if(cc==='+966')return /^5\d{8}$/.test(n)?cc+n:'';
+  return n.length>=7&&n.length<=12?cc+n:''};
+const mark=(el,bad)=>{el.classList.toggle('bad',bad);el.querySelectorAll('input,select,textarea').forEach(i=>i.setAttribute('aria-invalid',bad))};
+const clear=el=>el.classList.remove('bad');
+$$('#form input,#form select,#form textarea').forEach(i=>i.addEventListener('input',()=>{const g=i.closest('.grp');g&&clear(g)}));
+$('#services').addEventListener('change',()=>clear($('#g-service')));
+const v1=()=>{const bad=[];
+  if(!role()){mark($('#roles'),1);bad.push($('#roles'))}
+  if(!$('#name').value.trim()){mark($('#g-name'),1);bad.push($('#g-name'))}
+  if(!normPhone()){const g=$('#g-phone');g.querySelector('.err').textContent=$('#phone').value.trim()?'يرجى إدخال رقم جوال صحيح مكون من أرقام صالحة.':'يرجى تعبئة هذا الحقل للمتابعة.';mark(g,1);bad.push(g)}
+  return bad};
+const v2=()=>{const bad=[],r=role();
+  if(['company','school'].includes(r)&&!$('#org').value.trim()){mark($('#g-org'),1);bad.push($('#g-org'))}
+  if(!form.service||!form.service.value){mark($('#g-service'),1);bad.push($('#g-service'))}
+  const em=$('#email').value.trim();if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){mark($('#g-email'),1);bad.push($('#g-email'))}
+  if(r==='student'&&$('#isMinor').checked&&!$('#guardian').checked){mark($('#g-guardian'),1);bad.push($('#g-guardian'))}
+  if(!$('#consent').checked){mark($('#g-consent'),1);bad.push($('#g-consent'))}
+  return bad};
+const focusFirst=bad=>{const f=bad[0];f.scrollIntoView({behavior:'smooth',block:'center'});const i=f.querySelector('input:not([type=radio]),select,textarea')||f.querySelector('input');i&&setTimeout(()=>i.focus({preventScroll:true}),300)};
+
+/* steps */
+const go=n=>{$('#p1').hidden=n!==1;$('#p2').hidden=n!==2;$('#st2').classList.toggle('on',n===2);
+  if(n===2){track('form_step2',{role:role()})}
+  form.scrollIntoView({behavior:'smooth',block:'start'})};
+$('#next').addEventListener('click',()=>{const bad=v1();if(bad.length)return focusFirst(bad);go(2)});
+$('#prev').addEventListener('click',()=>go(1));
+form.addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('#p1').hidden&&e.target.tagName==='INPUT'){e.preventDefault();$('#next').click()}});
+
+/* submit */
+const ferr=$('#ferr');
+form.addEventListener('submit',async e=>{e.preventDefault();ferr.classList.remove('show');
+  const b1=v1();if(b1.length){go(1);return setTimeout(()=>focusFirst(b1),400)}
+  const bad=v2();if(bad.length)return focusFirst(bad);
+  const btn=$('#send');btn.disabled=true;btn.classList.add('loading');
+  const r=role(),t=window.bhTouch||{};
+  const data={role:r,name:$('#name').value.trim(),phone:normPhone(),org:['company','school'].includes(r)?$('#org').value.trim():'',
+    title:['company','school','individual'].includes(r)?$('#title').value.trim():'',edu:['student','parent'].includes(r)?$('#edu').value:'',
+    service:form.service.value,email:$('#email').value.trim(),city:$('#city').value.trim(),details:$('#details').value.trim(),
+    minor:r==='student'&&$('#isMinor').checked,guardian_consent:r==='student'&&$('#isMinor').checked&&$('#guardian').checked,consent:true,
+    from:qs.get('from')||'',path:qs.get('path')||'',website:$('#hp').value,elapsed:Date.now()-t0,first_touch:t.first||{},last_touch:t.last||{},page:location.href};
+  try{const res=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const j=await res.json().catch(()=>({}));
+    if(!res.ok||!j.ok)throw new Error(j.error||'failed');
+    track('form_submit_success',{role:r,service:data.service,from:data.from});
+    try{sessionStorage.setItem('bh_lead',JSON.stringify({role:r,name:data.name.split(' ')[0]}))}catch(_){}
+    location.href='thanks.html?role='+encodeURIComponent(r);
+  }catch(err){ferr.innerHTML='تعذّر إرسال الطلب حاليًا، يرجى المحاولة مرة أخرى بعد لحظات. <br>أو تواصل معنا مباشرة عبر <a href="'+(CFG.whatsapp||'https://wa.me/966590555525')+'" target="_blank" rel="noopener">واتساب</a>.';ferr.classList.add('show');track('form_submit_error',{role:r})}
+  finally{btn.disabled=false;btn.classList.remove('loading')}});
+});
+</script>
+</body>
+</html>
