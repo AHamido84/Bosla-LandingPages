@@ -29,7 +29,7 @@ window.bhTouch={first,last:LS.get('bh_last')||first};
 /* CTA → register with path/role, keeping UTM */
 $$('a[data-role]').forEach(a=>{const u=new URL('register.html',location.href.replace(/[^/]*$/,''));
   u.searchParams.set('role',a.dataset.role);if(a.dataset.path)u.searchParams.set('path',a.dataset.path);
-  u.searchParams.set('from',location.pathname.replace(/^\//,'').replace(/\.html$/,'')||'home');
+  u.searchParams.set('from',document.body.dataset.lp||location.pathname.replace(/^\//,'').replace(/\.html$/,'')||'home');
   Object.entries(touch).forEach(([k,v])=>u.searchParams.set(k,v));
   a.href=u.pathname+u.search;
   a.addEventListener('click',()=>track('cta_click',{cta_text:a.textContent.trim(),role:a.dataset.role,location:a.closest('section,header,.mbar')?.id||''}))});

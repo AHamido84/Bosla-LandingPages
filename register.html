@@ -263,7 +263,7 @@ if(P){
   $('#showAll').addEventListener('click',()=>{$$('#roles label').forEach(l=>l.classList.remove('hide'));$('#showAll').classList.add('hide');track('form_show_all_roles',{from:src})});
   $('#sideKick').textContent=P.kicker;$('#sideText').textContent=P.text;
   $('#sideList').innerHTML=P.list.map(t=>`<li><i>✓</i>${t}</li>`).join('');
-  $('#srcTxt').textContent=P.badge;$('#srcBack').textContent=P.backTxt;$('#srcBack').href=P.back;$('#src').classList.remove('hide');
+  $('#srcTxt').textContent=P.badge;$('#srcBack').textContent=P.backTxt;$('#srcBack').href=(()=>{try{const u=new URL(document.referrer);if(u.origin===location.origin&&!/register|thanks/.test(u.pathname))return u.pathname+u.search}catch(_){}return P.back})();$('#src').classList.remove('hide');
 }
 $('#sideTitle').textContent=(P&&P.title)||'أخبرنا عن احتياجك';
 if(pre&&TITLES[pre]){form.querySelector(`input[name=role][value=${pre}]`).checked=true;applyRole(pre)}

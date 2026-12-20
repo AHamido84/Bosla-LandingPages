@@ -37,3 +37,16 @@
 python3 -m http.server 8080   # النموذج يحتاج /api/lead، فالإرسال يشتغل فقط على Vercel
 ```
 أضف `#shot` لأي صفحة لإظهار كل الأقسام بدون أنيميشن (للقطات الشاشة).
+
+## دومين مستقل لكل صفحة هبوط
+مشروع Vercel واحد، وكل دومين بيفتح صفحته على الرئيسية `/` (القواعد في `vercel.json` → `rewrites` و`redirects`):
+
+| الدومين | بيفتح |
+|---|---|
+| `business.bawsalat-alinsansa.com` | صفحة الشركات |
+| `students.bawsalat-alinsansa.com` | صفحة الطلاب والمدارس |
+
+النموذج (`/register`) وصفحة الشكر (`/thanks`) و`/api/lead` بيشتغلوا على نفس دومين الصفحة، فالزائر ما بيخرجش من الدومين.
+لو اخترت دومينات تانية: غيّر قيم `host` في `vercel.json` بس (4 أماكن في redirects + 2 في rewrites).
+
+**خطوات الربط:** Vercel → المشروع → Settings → Domains → Add لكل دومين، وبعدين في DNS الدومين ضيف السجل اللي Vercel بيطلبه (غالبًا `CNAME` باسم `business` و`students` يشاور على `cname.vercel-dns.com`، أو `A` لـ `76.76.21.21` لو دومين رئيسي).

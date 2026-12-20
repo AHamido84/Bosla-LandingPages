@@ -2,10 +2,95 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
-    { "source": "/a/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] },
-    { "source": "/(.*)", "headers": [
-      { "key": "X-Content-Type-Options", "value": "nosniff" },
-      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
-    ] }
+    {
+      "source": "/a/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "business.bawsalat-alinsansa.com"
+        }
+      ],
+      "destination": "/business"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "students.bawsalat-alinsansa.com"
+        }
+      ],
+      "destination": "/students"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/business",
+      "has": [
+        {
+          "type": "host",
+          "value": "business.bawsalat-alinsansa.com"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/students",
+      "has": [
+        {
+          "type": "host",
+          "value": "business.bawsalat-alinsansa.com"
+        }
+      ],
+      "destination": "https://students.bawsalat-alinsansa.com/",
+      "permanent": false
+    },
+    {
+      "source": "/students",
+      "has": [
+        {
+          "type": "host",
+          "value": "students.bawsalat-alinsansa.com"
+        }
+      ],
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/business",
+      "has": [
+        {
+          "type": "host",
+          "value": "students.bawsalat-alinsansa.com"
+        }
+      ],
+      "destination": "https://business.bawsalat-alinsansa.com/",
+      "permanent": false
+    }
   ]
 }
