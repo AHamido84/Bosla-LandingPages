@@ -98,6 +98,12 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .ferr{color:#B4432B;font-size:15px;margin:14px 0 0;display:none;background:#FBEDE8;border-radius:12px;padding:12px 16px}
 .ferr.show{display:block}
 .ferr a{text-decoration:underline}
+.src{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:-6px 0 24px;padding:12px 16px;border-radius:14px;background:var(--cream2);font-size:14.5px;animation:sw .6s var(--ease)}
+.src span{display:inline-flex;gap:10px;align-items:center;font-weight:600}
+.src span::before{content:"";width:9px;height:14px;background:var(--copper);clip-path:polygon(50% 0,100% 100%,50% 78%,0 100%)}
+.src a{color:var(--copper);font-size:13.5px;text-decoration:underline}
+.more{grid-column:1/-1;justify-self:start;background:none;border:0;padding:4px 2px;font:500 14.5px var(--sans);color:var(--copper);text-decoration:underline;cursor:pointer;min-height:36px}
+.roles label.hide{display:none}
 .hp{position:absolute;inset:0 auto auto 0;width:1px;height:1px;overflow:hidden;opacity:0;clip-path:inset(50%);pointer-events:none}
 .secure{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;color:var(--muted);margin-top:18px}
 .mtop{display:none}
@@ -120,10 +126,10 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
   <aside class="side">
     <a data-site="/" class="logo" aria-label="بوصلة الإنسان"><img src="a/logo_light.png" alt="بوصلة الإنسان" width="520" height="143"></a>
     <div class="mid">
-      <span class="kicker">خطوتك الأولى نحو فهم أعمق</span>
+      <span class="kicker" id="sideKick">خطوتك الأولى نحو فهم أعمق</span>
       <h1 id="sideTitle">أخبرنا عن احتياجك</h1>
-      <p>أخبرنا عن احتياجاتك في خطوتين بسيطتين، وسيتواصل معك فريقنا لمساعدتك في اختيار الحل المناسب.</p>
-      <ul>
+      <p id="sideText">أخبرنا عن احتياجاتك في خطوتين بسيطتين، وسيتواصل معك فريقنا لمساعدتك في اختيار الحل المناسب.</p>
+      <ul id="sideList">
         <li><i>✓</i>أقل من دقيقتين لإكمال الطلب</li>
         <li><i>✓</i>يتواصل معك مستشار مختص</li>
         <li><i>✓</i>بياناتك محمية وفق سياسة الخصوصية</li>
@@ -144,6 +150,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
         <div class="on" id="st1"><b>الخطوة 1 من 2</b>التعرف على العميل</div>
         <div id="st2"><b>الخطوة 2 من 2</b>تحديد الاحتياج</div>
       </div>
+      <div class="src hide" id="src"><span id="srcTxt"></span><a href="#" id="srcBack"></a></div>
       <div class="hp" aria-hidden="true"><label>الموقع<input id="hp" name="website" tabindex="-1" autocomplete="off"></label></div>
 
       <!-- STEP 1 -->
@@ -156,6 +163,7 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
           <label><input type="radio" name="role" value="student"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/></svg></i>طالب</span></label>
           <label><input type="radio" name="role" value="individual"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></i>فرد مهتم بتطوير الذات</span></label>
           <p class="err" style="grid-column:1/-1">يرجى تعبئة هذا الحقل للمتابعة.</p>
+          <button type="button" class="more hide" id="showAll">صفتي غير موجودة؟ عرض كل الخيارات</button>
         </div>
         <div class="fl grp" id="g-name"><input id="name" name="name" placeholder=" " autocomplete="name" maxlength="120"><label for="name">الاسم الكامل <em>*</em></label><p class="err">يرجى تعبئة هذا الحقل للمتابعة.</p></div>
         <div class="grp" id="g-phone">
@@ -236,8 +244,30 @@ $$('input[name=role]').forEach(i=>i.addEventListener('change',()=>{applyRole(i.v
 $('#isMinor').addEventListener('change',e=>$('#g-guardian').classList.toggle('hide',!e.target.checked));
 
 /* preselect from URL */
-const qs=new URLSearchParams(location.search);let pre=qs.get('role');if(!pre&&qs.get('path')==='b2b')pre='company';
+const qs=new URLSearchParams(location.search);
+/* the form adapts to the landing page the visitor came from (?from=business|students, or ?path=b2b|students) */
+const PROFILES={
+ business:{roles:['company'],back:'business.html',backTxt:'العودة إلى صفحة الشركات',badge:'طلب استشارة مؤسسية',kicker:'حلول الشركات والموارد البشرية',title:'اطلب استشارة لمنظمتك',
+  text:'سجّل بيانات جهتك في خطوتين، وسيتواصل معك فريقنا لترتيب جلسة استشارية أولية.',
+  list:['جلسة استشارية أولية لفهم تحديات منظمتك','حلول قائمة على مقياس بيركمان (Birkman)','أكثر من 900 ساعة في تحليل المقاييس والاستشارات']},
+ students:{roles:['student','parent','school'],back:'students.html',backTxt:'العودة إلى صفحة الطلاب',badge:'التوجيه الأكاديمي والمهني',kicker:'التوجيه الأكاديمي والمهني',title:'اكتشف ميولك.. واختر مسارك بوعي',
+  text:'أخبرنا عنك في خطوتين بسيطتين، وسيتواصل معك فريقنا لمساعدتك في اختيار المسار المناسب.',
+  list:['اكتشاف الميول ونقاط القوة قبل اختيار التخصص','جلسة لفهم وتفسير النتائج','برامج وورش مخصصة للمدارس']}};
+const src=qs.get('from')==='business'||qs.get('path')==='b2b'?'business':qs.get('from')==='students'||qs.get('path')==='students'?'students':'';
+const P=PROFILES[src];
+let pre=qs.get('role');if(!pre&&src==='business')pre='company';
+if(P){
+  const allowed=new Set([...P.roles,...(pre&&TITLES[pre]?[pre]:[])]);
+  $$('#roles label').forEach(l=>l.classList.toggle('hide',!allowed.has(l.querySelector('input').value)));
+  $('#showAll').classList.remove('hide');
+  $('#showAll').addEventListener('click',()=>{$$('#roles label').forEach(l=>l.classList.remove('hide'));$('#showAll').classList.add('hide');track('form_show_all_roles',{from:src})});
+  $('#sideKick').textContent=P.kicker;$('#sideText').textContent=P.text;
+  $('#sideList').innerHTML=P.list.map(t=>`<li><i>✓</i>${t}</li>`).join('');
+  $('#srcTxt').textContent=P.badge;$('#srcBack').textContent=P.backTxt;$('#srcBack').href=P.back;$('#src').classList.remove('hide');
+}
+$('#sideTitle').textContent=(P&&P.title)||'أخبرنا عن احتياجك';
 if(pre&&TITLES[pre]){form.querySelector(`input[name=role][value=${pre}]`).checked=true;applyRole(pre)}
+if(P&&src==='business')$('#sideTitle').textContent=P.title;
 
 /* validation */
 const toLatin=v=>String(v).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776);
@@ -283,7 +313,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();ferr.classList.remov
     title:['company','school','individual'].includes(r)?$('#title').value.trim():'',edu:['student','parent'].includes(r)?$('#edu').value:'',
     service:form.service.value,email:$('#email').value.trim(),city:$('#city').value.trim(),details:$('#details').value.trim(),
     minor:r==='student'&&$('#isMinor').checked,guardian_consent:r==='student'&&$('#isMinor').checked&&$('#guardian').checked,consent:true,
-    from:qs.get('from')||'',path:qs.get('path')||'',website:$('#hp').value,elapsed:Date.now()-t0,first_touch:t.first||{},last_touch:t.last||{},page:location.href};
+    from:src||qs.get('from')||'',path:qs.get('path')||'',website:$('#hp').value,elapsed:Date.now()-t0,first_touch:t.first||{},last_touch:t.last||{},page:location.href};
   try{const res=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const j=await res.json().catch(()=>({}));
     if(!res.ok||!j.ok)throw new Error(j.error||'failed');
     track('form_submit_success',{role:r,service:data.service,from:data.from});

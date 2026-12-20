@@ -14,6 +14,7 @@ const ROLES = {
   student:    { label: 'طالب', group: 'ind' },
   individual: { label: 'فرد مهتم بتطوير الذات', group: 'ind' },
 };
+const LP = { business: 'صفحة هبوط الشركات (B2B)', students: 'صفحة هبوط الطلاب والمدارس' };
 const IND_SERVICES = ['اللقاء التعريفي المجاني (30 دقيقة)', 'اختيار التخصص الجامعي واكتشاف الميول', 'جلسة قراءة مقياس بيركمان الفردية', 'استشارة مهنية'];
 
 // map to an existing status label on the board
@@ -72,8 +73,9 @@ module.exports = async (req, res) => {
   if (Object.keys(errors).length) return res.status(422).json({ ok: false, errors });
   if (!process.env.MONDAY_TOKEN) return res.status(503).json({ ok: false, error: 'not_configured' });
 
+  const lpName = LP[clean(b.from, 40)] || 'نموذج التسجيل المباشر';
   const ft = b.first_touch || {}, lt = b.last_touch || {};
-  const utmStr = lt.utm_source ? [lt.utm_source, lt.utm_medium, lt.utm_campaign].filter(Boolean).map(x => clean(x, 80)).join(' / ') : 'صفحات الهبوط';
+  const utmStr = lt.utm_source ? [lt.utm_source, lt.utm_medium, lt.utm_campaign].filter(Boolean).map(x => clean(x, 80)).join(' / ') : lpName;
   const when = new Date().toLocaleString('ar-SA-u-nu-latn', { timeZone: 'Asia/Riyadh', dateStyle: 'medium', timeStyle: 'short' });
   const fmt = (t) => ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid', 'referrer', 'landing']
     .filter(k => t[k]).map(k => `${k}: ${clean(t[k], 200)}`).join(' | ') || '—';
@@ -86,7 +88,7 @@ module.exports = async (req, res) => {
     edu && `المرحلة الدراسية: ${edu}`,
     city && `المدينة: ${city}`,
     role === 'student' && (b.minor ? 'الطالب قاصر — أكّد موافقة ولي الأمر' : 'الطالب: 18 سنة أو أكثر'),
-    `صفحة الهبوط: ${clean(b.from, 40) || '—'}`,
+    `صفحة الهبوط: ${lpName}`,
     `آخر مصدر: ${fmt(lt)}`,
     `أول مصدر: ${fmt(ft)}`,
     `الصفحة: ${clean(b.page, 300)}`,
@@ -109,7 +111,7 @@ module.exports = async (req, res) => {
       `mutation($b:ID!,$g:String!,$n:String!,$c:JSON!){create_item(board_id:$b,group_id:$g,item_name:$n,column_values:$c){id}}`,
       { b: BOARD_ID, g: GROUPS[R.group], n: org || name, c: JSON.stringify(cols) });
     const id = d.create_item.id;
-    const text = `طلب جديد من صفحات الهبوط — ${R.label}: ${service} — ${name}${org ? ' / ' + org : ''} — المصدر: ${utmStr}`;
+    const text = `طلب جديد من ${lpName} — ${R.label}: ${service} — ${name}${org ? ' / ' + org : ''} — المصدر: ${utmStr}`;
     await Promise.allSettled(NOTIFY_USERS.map(u => monday(
       `mutation($u:ID!,$t:ID!,$x:String!){create_notification(user_id:$u,target_id:$t,text:$x,target_type:Project){text}}`,
       { u, t: id, x: text })));
