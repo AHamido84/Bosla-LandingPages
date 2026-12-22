@@ -33,13 +33,15 @@ function statusLabel(role, service) {
   return 'استفسار فرد';
 }
 
+// Tolerate a pasted value with spaces, quotes or a "Bearer " prefix.
+const TOKEN = () => String(process.env.MONDAY_TOKEN || '').trim().replace(/^["']|["']$/g, '').replace(/^Bearer\s+/i, '').trim();
 const clean = (v, n = 300) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, n);
 const hits = new Map();
 
 async function monday(query, variables) {
   const r = await fetch('https://api.monday.com/v2', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: process.env.MONDAY_TOKEN, 'API-Version': API_VERSION },
+    headers: { 'Content-Type': 'application/json', Authorization: TOKEN(), 'API-Version': API_VERSION },
     body: JSON.stringify({ query, variables }),
   });
   const j = await r.json();
@@ -50,7 +52,7 @@ async function monday(query, variables) {
 module.exports = async (req, res) => {
   // Health check, no side effects: GET /api/lead?check=1 says whether the token is set and whether Monday accepts it.
   if (req.method === 'GET' && req.query && req.query.check) {
-    if (!process.env.MONDAY_TOKEN) return res.status(200).json({ ok: false, token: false, error: 'not_configured' });
+    if (!TOKEN()) return res.status(200).json({ ok: false, token: false, error: 'not_configured' });
     try {
       const d = await monday(`query($b:[ID!]){me{id} boards(ids:$b){id groups{id}}}`, { b: [BOARD_ID] });
       const board = d.boards && d.boards[0];
@@ -85,7 +87,7 @@ module.exports = async (req, res) => {
   if (b.consent !== true) errors.consent = 1;
   if (role === 'student' && b.minor === true && b.guardian_consent !== true) errors.guardian = 1;
   if (Object.keys(errors).length) return res.status(422).json({ ok: false, errors });
-  if (!process.env.MONDAY_TOKEN) return res.status(503).json({ ok: false, error: 'not_configured' });
+  if (!TOKEN()) return res.status(503).json({ ok: false, error: 'not_configured' });
 
   const lpName = LP[clean(b.from, 40)] || 'نموذج التسجيل المباشر';
   const ft = b.first_touch || {}, lt = b.last_touch || {};
