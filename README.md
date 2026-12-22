@@ -8,7 +8,7 @@
 | الطلاب والمدارس | `students.html` | `/students` |
 | نموذج التسجيل الذكي (خطوتين) | `register.html` | `/register` |
 | صفحة الشكر | `thanks.html` | `/thanks` |
-| فهرس داخلي للمراجعة (noindex) | `index.html` | `/` |
+| فهرس داخلي للمراجعة (noindex) | `preview.html` | `/preview` (و`/` على أي دومين تاني) |
 
 الملفات المشتركة: `a/lp.css` (نظام التصميم) و`a/lp.js` (الموشن، التتبع، روابط CTA).
 
@@ -49,5 +49,7 @@ python3 -m http.server 8080   # النموذج يحتاج /api/lead، فالإر
 
 النموذج (`/register`) وصفحة الشكر (`/thanks`) و`/api/lead` بيشتغلوا على نفس دومين الصفحة، فالزائر ما بيخرجش من الدومين.
 لو اخترت دومينات تانية: غيّر قيم `host` في `vercel.json` بس (4 أماكن في redirects + 2 في rewrites).
+
+ما تضيفش ملف `index.html`: ملفات المشروع بتتقدم على `rewrites` في Vercel، فالدومينين هيفتحوه بدل صفحاتهم.
 
 **خطوات الربط:** Vercel → المشروع → Settings → Domains → Add لكل دومين، وبعدين في DNS الدومين ضيف السجل اللي Vercel بيطلبه (غالبًا `CNAME` باسم `business` و`students` يشاور على `cname.vercel-dns.com`، أو `A` لـ `76.76.21.21` لو دومين رئيسي).
