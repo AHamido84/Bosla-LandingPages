@@ -48,6 +48,17 @@ async function monday(query, variables) {
 }
 
 module.exports = async (req, res) => {
+  // Health check, no side effects: GET /api/lead?check=1 says whether the token is set and whether Monday accepts it.
+  if (req.method === 'GET' && req.query && req.query.check) {
+    if (!process.env.MONDAY_TOKEN) return res.status(200).json({ ok: false, token: false, error: 'not_configured' });
+    try {
+      const d = await monday(`query($b:[ID!]){me{id} boards(ids:$b){id groups{id}}}`, { b: [BOARD_ID] });
+      const board = d.boards && d.boards[0];
+      return res.status(200).json({ ok: !!board && board.groups.some(g => g.id === NEW_GROUP), token: true, board: !!board, group: !!board && board.groups.some(g => g.id === NEW_GROUP) });
+    } catch (e) {
+      return res.status(200).json({ ok: false, token: true, error: 'upstream', detail: String(e.message).slice(0, 300) });
+    }
+  }
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   const ip = (req.headers['x-forwarded-for'] || '').split(',')[0] || 'x';
   const now = Date.now(); const h = (hits.get(ip) || []).filter(t => now - t < 600000);
@@ -122,6 +133,6 @@ module.exports = async (req, res) => {
     return res.json({ ok: true });
   } catch (e) {
     console.error('monday_error', e.message, JSON.stringify({ role, name, org, email, phone, service }));
-    return res.status(502).json({ ok: false, error: 'upstream' });
+    return res.status(502).json({ ok: false, error: 'upstream', detail: String(e.message).slice(0, 300) });
   }
 };

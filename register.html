@@ -319,7 +319,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();ferr.classList.remov
     track('form_submit_success',{role:r,service:data.service,from:data.from});
     try{sessionStorage.setItem('bh_lead',JSON.stringify({role:r,name:data.name.split(' ')[0]}))}catch(_){}
     location.href='thanks.html?role='+encodeURIComponent(r);
-  }catch(err){ferr.innerHTML='تعذّر إرسال الطلب حاليًا، يرجى المحاولة مرة أخرى بعد لحظات. <br>أو تواصل معنا مباشرة عبر <a href="'+(CFG.whatsapp||'https://wa.me/966590555525')+'" target="_blank" rel="noopener">واتساب</a>.';ferr.classList.add('show');track('form_submit_error',{role:r})}
+  }catch(err){ferr.innerHTML='تعذّر إرسال الطلب حاليًا، يرجى المحاولة مرة أخرى بعد لحظات. <br>أو تواصل معنا مباشرة عبر <a href="'+(CFG.whatsapp||'https://wa.me/966590555525')+'" target="_blank" rel="noopener">واتساب</a>.';ferr.classList.add('show');console.warn('lead_submit_failed',err&&err.message);track('form_submit_error',{role:r,reason:String(err&&err.message||'failed').slice(0,40)})}
   finally{btn.disabled=false;btn.classList.remove('loading')}});
 });
 </script>
