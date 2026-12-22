@@ -388,3 +388,5 @@ footer a:hover{color:var(--copper2)}
   .pane .pic{width:110px;height:110px}.pane .pic svg{width:50px;height:50px}.pane p{font-size:16.5px}
   .jn{grid-template-columns:52px 1fr;gap:16px;padding:18px}.jn .n{width:52px;height:52px;font-size:20px}.journey .line{right:43px}.jn h3{font-size:17px}
 }
+@media(min-width:981px){.fgrid>div:first-child{position:sticky;top:110px}}
+.fq .a p+p{margin-top:-10px}
