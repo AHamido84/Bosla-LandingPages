@@ -3,9 +3,12 @@
 // Uses only status labels that already exist on the board; the full request detail goes into the notes column.
 const BOARD_ID = 5108026540;
 const API_VERSION = '2026-10';
-const GROUPS = { org: 'group_mm9rv1kx', ind: 'group_mm9rz6b7', ws: 'group_mm9rfkgv' };
+// Board groups follow the lead's status, so every new lead lands in the "new" group; the lead type goes into the source column.
+const NEW_GROUP = 'group_mm9ef3ce';
+const NEW_STATUS = 'جديد';
+const SOURCES = { org: 'الموقع — جهات', ind: 'الموقع — أفراد', ws: 'الموقع — ورش' };
 const NOTIFY_USERS = [79792126, 115275119, 120406950, 122266775];
-const COL = { person: 'text_mm961w74', email: 'email_mm96wbf5', phone: 'text_mm969rgh', source: 'dropdown_mm96cgte', type: 'color_mm9rajhq', utm: 'text_mm9rn6wr', notes: 'long_text_mm96yvmy' };
+const COL = { person: 'text_mm961w74', email: 'email_mm96wbf5', phone: 'text_mm969rgh', source: 'dropdown_mm96cgte', status: 'color_mm9644nh', type: 'color_mm9rajhq', utm: 'text_mm9rn6wr', notes: 'long_text_mm96yvmy' };
 
 const ROLES = {
   company:    { label: 'ممثل شركة أو جهة حكومية', group: 'org', services: ['تطوير القيادات', 'تحديد الاحتياجات التدريبية', 'بناء فرق العمل', 'الكوتشينج القيادي', 'تقييمات بيركمان', 'أخرى (أحتاج إلى استشارة تشخيصية)'] },
@@ -99,7 +102,8 @@ module.exports = async (req, res) => {
   const cols = {
     [COL.person]: name,
     [COL.phone]: phone,
-    [COL.source]: { labels: ['الموقع الإلكتروني'] },
+    [COL.source]: { labels: [SOURCES[R.group]] },
+    [COL.status]: { label: NEW_STATUS },
     [COL.type]: { label: typeLabel },
     [COL.utm]: utmStr,
     [COL.notes]: { text: notes },
@@ -108,8 +112,8 @@ module.exports = async (req, res) => {
 
   try {
     const d = await monday(
-      `mutation($b:ID!,$g:String!,$n:String!,$c:JSON!){create_item(board_id:$b,group_id:$g,item_name:$n,column_values:$c){id}}`,
-      { b: BOARD_ID, g: GROUPS[R.group], n: org || name, c: JSON.stringify(cols) });
+      `mutation($b:ID!,$g:String!,$n:String!,$c:JSON!){create_item(board_id:$b,group_id:$g,item_name:$n,column_values:$c,create_labels_if_missing:true){id}}`,
+      { b: BOARD_ID, g: NEW_GROUP, n: org || name, c: JSON.stringify(cols) });
     const id = d.create_item.id;
     const text = `طلب جديد من ${lpName} — ${R.label}: ${service} — ${name}${org ? ' / ' + org : ''} — المصدر: ${utmStr}`;
     await Promise.allSettled(NOTIFY_USERS.map(u => monday(
