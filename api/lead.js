@@ -8,7 +8,7 @@ const NEW_GROUP = 'group_mm9ef3ce';
 const NEW_STATUS = 'جديد';
 const SOURCES = { org: 'الموقع — جهات', ind: 'الموقع — أفراد', ws: 'الموقع — ورش' };
 const NOTIFY_USERS = [79792126, 115275119, 120406950, 122266775];
-const COL = { person: 'text_mm961w74', email: 'email_mm96wbf5', phone: 'text_mm969rgh', source: 'dropdown_mm96cgte', status: 'color_mm9644nh', type: 'color_mm9rajhq', utm: 'text_mm9rn6wr', notes: 'long_text_mm96yvmy' };
+const COL = { person: 'text_mm961w74', email: 'email_mm96wbf5', phone: 'text_mm969rgh', source: 'color_mma9j1z3', status: 'color_mm9644nh', type: 'color_mm9rajhq', utm: 'text_mm9rn6wr', notes: 'long_text_mm96yvmy' };
 
 const ROLES = {
   company:    { label: 'ممثل شركة أو جهة حكومية', group: 'org', services: ['تطوير القيادات', 'تحديد الاحتياجات التدريبية', 'بناء فرق العمل', 'الكوتشينج القيادي', 'تقييمات بيركمان', 'أخرى (أحتاج إلى استشارة تشخيصية)'] },
@@ -102,7 +102,7 @@ module.exports = async (req, res) => {
   const cols = {
     [COL.person]: name,
     [COL.phone]: phone,
-    [COL.source]: { labels: [SOURCES[R.group]] },
+    [COL.source]: { label: SOURCES[R.group] },
     [COL.status]: { label: NEW_STATUS },
     [COL.type]: { label: typeLabel },
     [COL.utm]: utmStr,
