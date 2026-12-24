@@ -6,14 +6,15 @@ const API_VERSION = '2026-10';
 // Board groups follow the lead's status, so every new lead lands in the "new" group; the lead type goes into the source column.
 const NEW_GROUP = 'group_mm9ef3ce';
 const NEW_STATUS = 'جديد';
-// Source = the landing page the visitor came from. Direct visits fall back by role (company -> business page, others -> students page).
+// Source = the landing page the visitor came from. Direct visits fall back by role (company/government -> business page, others -> students page).
 const SOURCES = { business: 'صفحة هبوط الشركات', students: 'صفحة هبوط الطلاب' };
 const DATA_SOURCE = 'ملء الفورم';
 const NOTIFY_USERS = [79792126, 115275119, 120406950, 122266775];
 const COL = { person: 'text_mm961w74', email: 'email_mm96wbf5', phone: 'text_mm969rgh', source: 'color_mma9j1z3', dataSource: 'color_mma9j190', status: 'color_mm9644nh', type: 'color_mm9rajhq', utm: 'text_mm9rn6wr', notes: 'long_text_mm96yvmy' };
 
 const ROLES = {
-  company:    { label: 'ممثل شركة أو جهة حكومية', group: 'org', services: ['تطوير القيادات', 'تحديد الاحتياجات التدريبية', 'بناء فرق العمل', 'الكوتشينج القيادي', 'تقييمات بيركمان', 'أخرى (أحتاج إلى استشارة تشخيصية)'] },
+  company:    { label: 'ممثل شركة', group: 'org', services: ['تطوير القيادات', 'تحديد الاحتياجات التدريبية', 'بناء فرق العمل', 'الكوتشينج القيادي', 'تقييمات بيركمان', 'أخرى (أحتاج إلى استشارة تشخيصية)'] },
+  government: { label: 'ممثل جهة حكومية', group: 'org', services: ['تطوير القيادات', 'تحديد الاحتياجات التدريبية', 'بناء فرق العمل', 'الكوتشينج القيادي', 'تقييمات بيركمان', 'أخرى (أحتاج إلى استشارة تشخيصية)'] },
   school:     { label: 'ممثل مدرسة أو مؤسسة تعليمية', group: 'ws', services: ['برامج التوجيه المهني للمدرسة', 'ورش الإرشاد الأكاديمي للطلاب', 'تقييمات بيركمان للمدارس', 'شراكة تعليمية'] },
   parent:     { label: 'ولي أمر', group: 'ind' },
   student:    { label: 'طالب', group: 'ind' },
@@ -24,7 +25,7 @@ const IND_SERVICES = ['اللقاء التعريفي المجاني (30 دقيق
 
 // map to an existing status label on the board
 function statusLabel(role, service) {
-  if (role === 'company') {
+  if (role === 'company' || role === 'government') {
     if (service === 'بناء فرق العمل') return 'تقييم فرق العمل';
     if (['تطوير القيادات', 'تقييمات بيركمان', 'الكوتشينج القيادي'].includes(service)) return 'التقييم السلوكي للقيادات';
     return 'استفسار جهة';
@@ -95,7 +96,7 @@ module.exports = async (req, res) => {
   const host = (() => { try { return new URL(String(b.page)).hostname; } catch { return ''; } })();
   const lpKey = LP[clean(b.from, 40)] ? clean(b.from, 40)
     : host.startsWith('business.') ? 'business' : host.startsWith('students.') ? 'students'
-    : (role === 'company' ? 'business' : 'students');
+    : (role === 'company' || role === 'government' ? 'business' : 'students');
   const ft = b.first_touch || {}, lt = b.last_touch || {};
   const utmStr = lt.utm_source ? [lt.utm_source, lt.utm_medium, lt.utm_campaign].filter(Boolean).map(x => clean(x, 80)).join(' / ') : lpName;
   const when = new Date().toLocaleString('ar-SA-u-nu-latn', { timeZone: 'Asia/Riyadh', dateStyle: 'medium', timeStyle: 'short' });
