@@ -14,7 +14,7 @@
 
 ## روابط أزرار التحويل
 كل زر يحمل `data-role` ويتحول تلقائيًا إلى رابط النموذج مع الصفة المحددة ومصدر الصفحة وأي UTM:
-- صفحة الشركات: `register.html?role=company&path=b2b&from=business`
+- صفحة الشركات: `register.html?role=company&path=b2b&from=business` (تعرض «ممثل شركة» و«ممثل جهة حكومية»: `role=company` أو `role=government`)
 - الطلاب: `?role=student` — المدارس: `?role=school` — أولياء الأمور: `?role=parent`
 
 ## النموذج → Monday

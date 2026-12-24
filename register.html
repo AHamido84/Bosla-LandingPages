@@ -109,7 +109,6 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 .src span{display:inline-flex;gap:10px;align-items:center;font-weight:600}
 .src span::before{content:"";width:9px;height:14px;background:var(--copper);clip-path:polygon(50% 0,100% 100%,50% 78%,0 100%)}
 .src a{color:var(--copper);font-size:13.5px;text-decoration:underline}
-.more{grid-column:1/-1;justify-self:start;background:none;border:0;padding:4px 2px;font:500 14.5px var(--sans);color:var(--copper);text-decoration:underline;cursor:pointer;min-height:36px}
 .roles label.hide{display:none}
 .hp{position:absolute;inset:0 auto auto 0;width:1px;height:1px;overflow:hidden;opacity:0;clip-path:inset(50%);pointer-events:none}
 .secure{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;color:var(--muted);margin-top:18px}
@@ -164,13 +163,13 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
       <fieldset class="stage-pane" id="p1">
         <legend class="lbl">أسجّل بصفتي <em>*</em></legend>
         <div class="roles grp" id="roles">
-          <label><input type="radio" name="role" value="company"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1"/></svg></i>ممثل شركة أو جهة حكومية</span></label>
+          <label><input type="radio" name="role" value="company"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1m4 0h1M9 11h1m4 0h1M9 15h1m4 0h1"/></svg></i>ممثل شركة</span></label>
+          <label><input type="radio" name="role" value="government"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 9h16L12 3zM6 9v8m4-8v8m4-8v8m4-8v8M4 17h16"/></svg></i>ممثل جهة حكومية</span></label>
           <label><input type="radio" name="role" value="school"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M10 21v-5h4v5"/></svg></i>ممثل مدرسة أو مؤسسة تعليمية</span></label>
           <label><input type="radio" name="role" value="parent"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="6" r="3"/><circle cx="17" cy="9" r="2.3"/><path d="M2 21c.6-4 3-6.5 6-6.5s5.4 2.5 6 6.5"/><path d="M14 16.5c.8-1.5 1.8-2.3 3-2.3 2.2 0 3.6 2 4 5"/></svg></i>ولي أمر</span></label>
           <label><input type="radio" name="role" value="student"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/></svg></i>طالب</span></label>
           <label><input type="radio" name="role" value="individual"><span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></i>فرد مهتم بتطوير الذات</span></label>
           <p class="err" style="grid-column:1/-1">يرجى تعبئة هذا الحقل للمتابعة.</p>
-          <button type="button" class="more hide" id="showAll">صفتي غير موجودة؟ عرض كل الخيارات</button>
         </div>
         <div class="fl grp" id="g-name"><input id="name" name="name" placeholder=" " autocomplete="name" maxlength="120"><label for="name">الاسم الكامل <em>*</em></label><p class="err">يرجى تعبئة هذا الحقل للمتابعة.</p></div>
         <div class="grp" id="g-phone">
@@ -188,8 +187,8 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
       <!-- STEP 2 -->
       <fieldset class="stage-pane" id="p2" hidden>
         <div class="f2">
-          <div class="fl grp cond" id="g-org" data-for="company school"><input id="org" name="org" placeholder=" " autocomplete="organization" maxlength="160"><label for="org">اسم الجهة <em>*</em></label><p class="err">يرجى تعبئة هذا الحقل للمتابعة.</p></div>
-          <div class="fl grp cond" id="g-title" data-for="company school individual"><input id="title" name="title" placeholder=" " autocomplete="organization-title" maxlength="120"><label for="title">المسمى الوظيفي</label></div>
+          <div class="fl grp cond" id="g-org" data-for="company government school"><input id="org" name="org" placeholder=" " autocomplete="organization" maxlength="160"><label for="org">اسم الجهة <em>*</em></label><p class="err">يرجى تعبئة هذا الحقل للمتابعة.</p></div>
+          <div class="fl grp cond" id="g-title" data-for="company government school individual"><input id="title" name="title" placeholder=" " autocomplete="organization-title" maxlength="120"><label for="title">المسمى الوظيفي</label></div>
           <div class="fl grp cond" id="g-stage" data-for="student parent"><select id="edu" name="edu"><option value="">اختر المرحلة</option><option>المرحلة الثانوية</option><option>المرحلة الجامعية</option><option>خريج</option></select><label for="edu">المرحلة الدراسية</label></div>
         </div>
         <div class="grp" id="g-service">
@@ -227,15 +226,15 @@ const SERVICES={
  company:['تطوير القيادات','تحديد الاحتياجات التدريبية','بناء فرق العمل','الكوتشينج القيادي','تقييمات بيركمان','أخرى (أحتاج إلى استشارة تشخيصية)'],
  school:['برامج التوجيه المهني للمدرسة','ورش الإرشاد الأكاديمي للطلاب','تقييمات بيركمان للمدارس','شراكة تعليمية'],
  ind:[...(FREE_INTRO?['اللقاء التعريفي المجاني (30 دقيقة)']:[]),'اختيار التخصص الجامعي واكتشاف الميول','جلسة قراءة مقياس بيركمان الفردية','استشارة مهنية']};
-const TITLES={company:'لنبدأ بفهم احتياج منظمتك',school:'لنصمّم برنامجًا يناسب طلابك',parent:'لنساعد ابنك على اكتشاف نفسه',student:'لنكتشف ميولك معًا',individual:'لنبدأ رحلة فهم أعمق لذاتك'};
+const TITLES={company:'لنبدأ بفهم احتياج منظمتك',government:'لنبدأ بفهم احتياج جهتك',school:'لنصمّم برنامجًا يناسب طلابك',parent:'لنساعد ابنك على اكتشاف نفسه',student:'لنكتشف ميولك معًا',individual:'لنبدأ رحلة فهم أعمق لذاتك'};
 const form=$('#form'),t0=Date.now(),track=window.bhTrack||(()=>{});
 const role=()=>(form.role.value||'');
-const svcKey=r=>r==='company'||r==='school'?r:'ind';
+const svcKey=r=>r==='government'?'company':r==='company'||r==='school'?r:'ind';
 
 /* side compass ticks + needle */
 {let h='';for(let i=0;i<72;i++){const a=i*5*Math.PI/180,L=i%6===0?14:6;h+=`<line x1="${200+196*Math.sin(a)}" y1="${200-196*Math.cos(a)}" x2="${200+(196-L)*Math.sin(a)}" y2="${200-(196-L)*Math.cos(a)}" stroke="#D4A276" stroke-opacity="${i%6===0?.5:.2}"/>`}$('#ticks').innerHTML=h}
 const ndl=$('#ndl');const point=deg=>ndl.style.transform=`rotate(${deg}deg)`;
-const ANG={company:-35,school:-12,parent:12,student:34,individual:58};
+const ANG={company:-35,government:-58,school:-12,parent:12,student:34,individual:58};
 
 /* conditional fields */
 const applyRole=(r,fromUser)=>{
@@ -254,7 +253,7 @@ $('#isMinor').addEventListener('change',e=>$('#g-guardian').classList.toggle('hi
 const qs=new URLSearchParams(location.search);
 /* the form adapts to the landing page the visitor came from (?from=business|students, or ?path=b2b|students) */
 const PROFILES={
- business:{roles:['company'],back:'business.html',backTxt:'العودة إلى صفحة الشركات',badge:'طلب استشارة مؤسسية',kicker:'حلول الشركات والموارد البشرية',title:'اطلب استشارة لمنظمتك',
+ business:{roles:['company','government'],back:'business.html',backTxt:'العودة إلى صفحة الشركات',badge:'طلب استشارة مؤسسية',kicker:'حلول الشركات والموارد البشرية',title:'اطلب استشارة لمنظمتك',
   text:'سجّل بيانات جهتك في خطوتين، وسيتواصل معك فريقنا لترتيب جلسة استشارية أولية.',
   list:['جلسة استشارية أولية لفهم تحديات منظمتك','حلول قائمة على مقياس بيركمان (Birkman)','أكثر من 900 ساعة في تحليل المقاييس والاستشارات']},
  students:{roles:['student','parent','school'],back:'students.html',backTxt:'العودة إلى صفحة الطلاب',badge:'التوجيه الأكاديمي والمهني',kicker:'التوجيه الأكاديمي والمهني',title:'اكتشف ميولك.. واختر مسارك بوعي',
@@ -266,8 +265,6 @@ let pre=qs.get('role');if(!pre&&src==='business')pre='company';
 if(P){
   const allowed=new Set([...P.roles,...(pre&&TITLES[pre]?[pre]:[])]);
   $$('#roles label').forEach(l=>l.classList.toggle('hide',!allowed.has(l.querySelector('input').value)));
-  $('#showAll').classList.remove('hide');
-  $('#showAll').addEventListener('click',()=>{$$('#roles label').forEach(l=>l.classList.remove('hide'));$('#showAll').classList.add('hide');track('form_show_all_roles',{from:src})});
   $('#sideKick').textContent=P.kicker;$('#sideText').textContent=P.text;
   $('#sideList').innerHTML=P.list.map(t=>`<li><i>✓</i>${t}</li>`).join('');
   $('#srcTxt').textContent=P.badge;$('#srcBack').textContent=P.backTxt;$('#srcBack').href=(()=>{try{const u=new URL(document.referrer);if(u.origin===location.origin&&!/register|thanks/.test(u.pathname))return u.pathname+u.search}catch(_){}return P.back})();$('#src').classList.remove('hide');
@@ -293,7 +290,7 @@ const v1=()=>{const bad=[];
   if(!normPhone()){const g=$('#g-phone');g.querySelector('.err').textContent=$('#phone').value.trim()?'يرجى إدخال رقم جوال صحيح مكون من أرقام صالحة.':'يرجى تعبئة هذا الحقل للمتابعة.';mark(g,1);bad.push(g)}
   return bad};
 const v2=()=>{const bad=[],r=role();
-  if(['company','school'].includes(r)&&!$('#org').value.trim()){mark($('#g-org'),1);bad.push($('#g-org'))}
+  if(['company','government','school'].includes(r)&&!$('#org').value.trim()){mark($('#g-org'),1);bad.push($('#g-org'))}
   if(!form.service||!form.service.value){mark($('#g-service'),1);bad.push($('#g-service'))}
   const em=$('#email').value.trim();if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){mark($('#g-email'),1);bad.push($('#g-email'))}
   if(r==='student'&&$('#isMinor').checked&&!$('#guardian').checked){mark($('#g-guardian'),1);bad.push($('#g-guardian'))}
@@ -316,8 +313,8 @@ form.addEventListener('submit',async e=>{e.preventDefault();ferr.classList.remov
   const bad=v2();if(bad.length)return focusFirst(bad);
   const btn=$('#send');btn.disabled=true;btn.classList.add('loading');
   const r=role(),t=window.bhTouch||{};
-  const data={role:r,name:$('#name').value.trim(),phone:normPhone(),org:['company','school'].includes(r)?$('#org').value.trim():'',
-    title:['company','school','individual'].includes(r)?$('#title').value.trim():'',edu:['student','parent'].includes(r)?$('#edu').value:'',
+  const data={role:r,name:$('#name').value.trim(),phone:normPhone(),org:['company','government','school'].includes(r)?$('#org').value.trim():'',
+    title:['company','government','school','individual'].includes(r)?$('#title').value.trim():'',edu:['student','parent'].includes(r)?$('#edu').value:'',
     service:form.service.value,email:$('#email').value.trim(),city:$('#city').value.trim(),details:$('#details').value.trim(),
     minor:r==='student'&&$('#isMinor').checked,guardian_consent:r==='student'&&$('#isMinor').checked&&$('#guardian').checked,consent:true,
     from:src||qs.get('from')||'',path:qs.get('path')||'',website:$('#hp').value,elapsed:Date.now()-t0,first_touch:t.first||{},last_touch:t.last||{},page:location.href};
